@@ -6,6 +6,12 @@ Required:
     - spring_cloud_service_id
     - storage_account_key
     - storage_account_name
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -13,6 +19,12 @@ EOT
     spring_cloud_service_id = string
     storage_account_key     = string
     storage_account_name    = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
